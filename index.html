@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الأسطورة في الرملة</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="viewport-fit=cover,width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="الأسطورة"><meta name="theme-color" content="#2a1f16">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="view" aria-label="اللعبة"></canvas>
+
+<div id="load"><h1>الأسطورة</h1><p id="loadT">نجهز السيارة</p><div class="bar"><i id="loadB"></i></div></div>
+
+<main id="menu" hidden>
+  <header><h1>الأسطورة</h1><p id="carLine"></p></header>
+  <div id="modes"></div>
+  <div class="opts">
+    <fieldset><legend>السيارة</legend><div class="seg" id="oCar"></div></fieldset>
+    <fieldset><legend>القير</legend><div class="seg" id="oBox"><button data-v="auto">تماتيك</button><button data-v="manual">عادي</button></div></fieldset>
+    <fieldset><legend>الجو</legend><div class="seg" id="oWx"><button data-v="dry">صافي</button><button data-v="rain">مطر</button></div></fieldset>
+    <fieldset><legend>الوقت</legend><div class="seg" id="oTime"><button data-v="16.2">عصر</button><button data-v="17.75">مغرب</button><button data-v="21.5">ليل</button></div></fieldset>
+    <fieldset><legend>اللون</legend><div class="seg sw" id="oCol"></div></fieldset>
+    <fieldset><legend>الرسومات</legend><div class="seg" id="oQ"><button data-v="low">خفيفة</button><button data-v="high">عالية</button></div></fieldset>
+  </div>
+  <p id="keys">الأسهم أو WASD للسواقة، Space جلنط، C الكاميرا، F الدبل، K دفلوك، Z ينزّل الهوا، X يزيده، L الليتات، Q و E القير العادي، G شيول، V ونش، P توقيف</p>
+</main>
+
+<section id="garage" hidden>
+  <button class="x" id="gBack">رجوع</button>
+  <div id="gName"></div>
+  <div id="shop">
+    <div class="strip" id="shCat"></div>
+    <div class="strip" id="shOpt"></div>
+    <div id="shBar"><div><b id="shHp" dir="ltr"></b> حصان على التواير<small id="shUp"></small></div><button id="shRev">دعّس</button><button id="shDy">الداينو</button></div>
+  </div>
+  <div class="dock"><div class="seg" id="gView"><button data-v="out">التعديل</button><button data-v="hood">البونيت</button><button data-v="in">الداخلية</button><button data-v="eng">المكينة</button></div>
+  <label id="gEx" hidden>فك المكينة<input id="gEx1" type="range" min="0" max="100" value="0" dir="ltr"></label></div>
+</section>
+
+<section id="hud" hidden>
+  <div id="top"><button id="bPause" aria-label="توقيف">II</button><div id="goal"><b id="gT"></b><span id="gD"></span><i id="arrow"></i></div></div>
+  <div id="msg" role="status"></div>
+  <div id="dash" dir="ltr"><div><b id="spd">0</b><small>km/h</small></div><div class="r"><i id="rpm"></i></div><div class="row"><span id="gear">D</span><span id="mode4">4H</span><span id="psi">35 psi</span><span id="lockS">LOCK</span></div></div>
+  <div id="tools">
+    <button id="tCam">كاميرا</button><button id="tMode">الدبل</button><button id="tLock">دفلوك</button><button id="tDn">نزّل الهوا</button><button id="tUp">عبّي الهوا</button><button id="tLight">ليتات</button>
+  </div>
+  <div id="stuck" hidden><b>غرّزت</b><button id="sDig">شيول (اضغط مطوّل)</button><button id="sWin">ونش</button><button id="sRe">ارجع للبداية</button></div>
+  <div id="touch" dir="ltr">
+    <div id="wheel" aria-label="السكان"><i></i></div>
+    <div id="shift"><button id="gUp" aria-label="غيار فوق">+</button><button id="gDn" aria-label="غيار تحت">−</button></div>
+    <button id="pBrake">بريك</button><button id="pGas">بترول</button>
+  </div>
+</section>
+
+<section id="dyno" hidden>
+  <button class="x" id="dyBack">رجوع</button>
+  <div id="dyP">
+    <div id="dyN"><div><b id="dyHp" dir="ltr">0</b><span>حصان</span></div><div><b id="dyNm" dir="ltr">0</b><span>نيوتن متر</span></div><div><b id="dyRpm" dir="ltr">0</b><span>لفة</span></div><div id="dyBo" hidden><b id="dyBar" dir="ltr">0.00</b><span>بار</span></div></div>
+    <div id="dyW" dir="ltr"><canvas id="dyC" role="img" aria-label="منحنى القوة والعزم مع اللفات. الأسهم تمشي على المنحنى"></canvas><div id="dyTip" hidden></div></div>
+    <p id="dyR" role="status"></p>
+    <details id="dyTab" hidden><summary>الأرقام في جدول</summary><table><thead><tr><th>لفة</th><th>حصان</th><th>نيوتن متر</th></tr></thead><tbody id="dyT"></tbody></table></details>
+    <div class="dyB"><button id="dyGo" class="main">ابدأ السحبة</button><button id="dyMod">غيّر القطع</button></div>
+  </div>
+</section>
+
+<section id="over" hidden><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div class="btns"><button id="ovGo" class="main"></button><button id="ovRe">من البداية</button><button id="ovMute">الصوت</button><button id="ovMenu">القائمة</button></div></div></section>
+<div id="err" hidden></div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
